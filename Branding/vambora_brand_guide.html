@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vambora — Brand Guide</title>
+<meta name="description" content="Official Vambora brand guide covering logo, colours, typography, icon usage and do's & don'ts.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ── Tokens ──────────────────────────────────────────────── */
+:root {
+  --gold:       #F4B63C;
+  --gold-light: #FDE8A8;
+  --gold-deep:  #D9960E;
+  --ink:        #2A2E38;
+  --ink-mid:    #4A505F;
+  --ink-soft:   #7A8090;
+  --cream:      #EDEDE8;
+  --cream-dark: #D6D6CF;
+  --white:      #FFFFFF;
+  --bg:         #F2F2ED;
+
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+
+  --shadow: 0 2px 8px rgba(42,46,56,.07), 0 12px 40px rgba(42,46,56,.07);
+  --glow:   0 8px 40px rgba(244,182,60,.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); font-family: 'Manrope', sans-serif; color: var(--ink); line-height: 1.6; }
+
+/* ── Shared layout ───────────────────────────────────────── */
+.wrap  { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.sec   { padding: 100px 0; }
+.sec + .sec { border-top: 1px solid var(--cream-dark); }
+
+.chip {
+  display: inline-block;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--gold-deep);
+  margin-bottom: 14px;
+}
+h2 {
+  font-size: clamp(26px, 3.5vw, 38px); font-weight: 800;
+  letter-spacing: -.025em; line-height: 1.1; margin-bottom: 12px;
+}
+.lead { font-size: 15px; color: var(--ink-mid); line-height: 1.75; max-width: 620px; }
+
+/* ── Logo image rules ────────────────────────────────────── */
+/*
+  The PNG has a white background.
+  On any LIGHT surface we use mix-blend-mode:multiply →
+  white PNG background dissolves into the page, logo shows perfectly.
+
+  On DARK surfaces we wrap the logo in a white pill so it
+  always displays at full fidelity — the real brand-guide approach.
+*/
+.logo-img {
+  display: block;
+  mix-blend-mode: multiply; /* removes white PNG bg on light surfaces */
+}
+/* White pill wrapper for dark/coloured contexts */
+.logo-pill {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 16px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 16px rgba(0,0,0,.18);
+}
+.logo-pill img { display: block; mix-blend-mode: normal; }
+
+
+/* ════════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════════ */
+.hero {
+  background: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle radial glow behind the logo */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse, rgba(244,182,60,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 52px; position: relative; z-index: 1;
+}
+.hero-nav .logo-pill { padding: 10px 22px; border-radius: 10px; box-shadow: none; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); }
+.hero-nav .logo-pill img { height: 22px; }
+.nav-badge {
+  background: rgba(244,182,60,.14);
+  border: 1px solid rgba(244,182,60,.28);
+  color: var(--gold);
+  border-radius: 100px; padding: 7px 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+}
+.hero-body {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 60px 40px 80px; gap: 36px;
+  position: relative; z-index: 1;
+}
+/* Large hero logo in a clean white card */
+.hero-logo-card {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  padding: 48px 72px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.3), 0 0 0 1px rgba(255,255,255,.06);
+}
+.hero-logo-card img {
+  display: block;
+  height: clamp(48px, 8vw, 80px);
+  mix-blend-mode: normal;
+}
+.hero-tagline {
+  font-size: clamp(14px, 2vw, 18px); font-weight: 500;
+  color: rgba(255,255,255,.45); max-width: 360px;
+  letter-spacing: .01em;
+}
+.hero-tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.hero-tag {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.6);
+  border-radius: 100px; padding: 5px 14px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .04em;
+}
+.hero-scroll {
+  padding-bottom: 36px; display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  color: rgba(255,255,255,.22);
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  position: relative; z-index: 1;
+}
+.hero-scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, rgba(255,255,255,.22), transparent);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   01 — LOGO
+════════════════════════════════════════════════════════ */
+.logo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+.logo-panel {
+  border-radius: var(--r-lg);
+  padding: 52px 40px 32px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 24px; min-height: 210px;
+}
+.logo-panel.p-white { background: var(--white); box-shadow: var(--shadow); }
+.logo-panel.p-cream { background: var(--cream); border: 1px solid var(--cream-dark); }
+.logo-panel.p-ink   { background: var(--ink); }
+.logo-panel.p-gold  { background: var(--gold); box-shadow: var(--glow); }
+
+/* On white & cream: multiply dissolves the PNG's white bg */
+.logo-panel.p-white img,
+.logo-panel.p-cream img { height: 36px; mix-blend-mode: multiply; }
+
+/* On ink: show logo inside a white pill */
+.logo-panel.p-ink .logo-pill { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); box-shadow: none; }
+.logo-panel.p-ink .logo-pill img { height: 36px; }
+
+/* On gold: multiply — white bg becomes gold, black text stays, gold text merges */
+.logo-panel.p-gold img { height: 36px; mix-blend-mode: multiply; }
+
+.panel-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.logo-panel.p-ink  .panel-label { color: rgba(255,255,255,.35); }
+.logo-panel.p-gold .panel-label { color: rgba(42,46,56,.5); }
+
+/* Size scale */
+.scale-table {
+  margin-top: 52px;
+  background: var(--white); border-radius: var(--r-lg);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.scale-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding: 22px 32px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--cream);
+}
+.scale-row:last-child { border-bottom: none; }
+.scale-row img { display: block; mix-blend-mode: multiply; }
+.scale-tag {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-soft); white-space: nowrap;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   02 — APP ICON
+════════════════════════════════════════════════════════ */
+.icon-showcase {
+  margin-top: 48px;
+  background: var(--white); border-radius: var(--r-xl);
+  padding: 52px; box-shadow: var(--shadow);
+}
+.icon-row {
+  display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap;
+}
+.icon-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.app-icon {
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; box-shadow: var(--glow);
+}
+.app-icon .iw {
+  display: inline-flex; align-items: baseline;
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif; font-weight: 800; line-height: 1;
+}
+.i-xl  { width:120px;height:120px;border-radius:28px; }
+.i-lg  { width: 84px;height: 84px;border-radius:20px; }
+.i-md  { width: 60px;height: 60px;border-radius:14px; }
+.i-sm  { width: 44px;height: 44px;border-radius:10px; }
+.i-xs  { width: 32px;height: 32px;border-radius: 7px; }
+.i-xl .iw .v{font-size:62px;} .i-xl .iw .b{font-size:25px;}
+.i-lg .iw .v{font-size:44px;} .i-lg .iw .b{font-size:18px;}
+.i-md .iw .v{font-size:31px;} .i-md .iw .b{font-size:12.5px;}
+.i-sm .iw .v{font-size:23px;} .i-sm .iw .b{font-size:9px;}
+.i-xs .iw .v{font-size:16px;} .i-xs .iw .b{font-size:6.5px;}
+.icon-sz { font-size:11px;font-weight:600;color:var(--ink-soft);letter-spacing:.03em; }
+
+.icon-divider {
+  width: 1px; align-self: stretch;
+  background: var(--cream-dark); margin: 0 8px; flex-shrink: 0;
+}
+.icon-context-note {
+  flex: 1; min-width: 200px;
+  display: flex; flex-direction: column; gap: 8px; justify-content: center;
+}
+.icon-context-note h3 {
+  font-size: 15px; font-weight: 700; color: var(--ink); margin: 0;
+}
+.icon-context-note p {
+  font-size: 13.5px; color: var(--ink-mid); line-height: 1.6;
+}
+
+/* Dark context strip */
+.icon-dark-strip {
+  margin-top: 16px;
+  background: var(--ink); border-radius: var(--r-lg);
+  padding: 36px 40px;
+  display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap;
+}
+.icon-dark-strip .icon-sz { color: rgba(255,255,255,.35); }
+
+
+/* ════════════════════════════════════════════════════════
+   03 — COLOURS
+════════════════════════════════════════════════════════ */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 14px; margin-top: 48px;
+}
+.swatch { border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow); }
+.swatch-top { height: 108px; display: flex; align-items: flex-end; padding: 12px; }
+.swatch-dot { width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4); }
+.swatch-bot { background: var(--white); padding: 13px 15px; }
+.swatch-name { font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:3px; }
+.swatch-hex  { font-size:11px;font-weight:600;color:var(--ink-soft);font-family:'Courier New',monospace;letter-spacing:.05em; }
+.swatch-use  { font-size:10px;color:var(--ink-soft);margin-top:3px;font-weight:500; }
+
+.grad-bar {
+  margin-top: 24px; height: 8px; border-radius: 100px;
+  background: linear-gradient(90deg,#2A2E38 0%,#F4B63C 60%,#FDE8A8 100%);
+  box-shadow: var(--glow);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   04 — TYPOGRAPHY
+════════════════════════════════════════════════════════ */
+.type-stack { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; }
+.type-card {
+  background: var(--white); border-radius: var(--r-md); padding: 24px 28px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+}
+.type-card .sp { flex: 1; min-width: 200px; }
+.type-card .tm {
+  font-size:10.5px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   05 — MOTION
+════════════════════════════════════════════════════════ */
+.motion-row { margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap; }
+.motion-card {
+  flex: 1; min-width: 200px;
+  background: var(--white); border-radius: var(--r-lg);
+  padding: 44px 32px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.motion-lbl {
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);text-align:center;
+}
+
+/* Pulse */
+.pulse-icon {
+  width:80px;height:80px;border-radius:20px;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100%{ box-shadow:0 0 0 0 rgba(244,182,60,.4);transform:scale(1); }
+  50%     { box-shadow:0 0 0 20px rgba(244,182,60,0);transform:scale(1.05); }
+}
+
+/* Logo fade */
+.logo-fade { position: relative; }
+.logo-fade img {
+  height: 30px; mix-blend-mode: multiply;
+  animation: logoFade 3s ease-in-out infinite;
+}
+@keyframes logoFade {
+  0%,40%,100%{ opacity:1;transform:translateX(0); }
+  48%         { opacity:0;transform:translateX(-6px); }
+  49%         { opacity:0;transform:translateX(6px); }
+  60%,100%    { opacity:1;transform:translateX(0); }
+}
+
+/* Shimmer */
+.shimmer {
+  width:100%;max-width:180px;height:5px;border-radius:100px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-light),var(--gold),var(--gold-deep));
+  background-size:300% 100%;
+  animation:shimmer 2s linear infinite;
+}
+@keyframes shimmer {
+  from{ background-position:100% 0; }
+  to  { background-position:-100% 0; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   06 — DO / DON'T
+════════════════════════════════════════════════════════ */
+.rules-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; margin-top: 48px;
+}
+.rule-card { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); }
+.rule-head {
+  display:flex;align-items:center;gap:10px;padding:14px 22px;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.rule-head.do   { background:#D4EDDA; color:#155724; }
+.rule-head.dont { background:#F8D7DA; color:#721C24; }
+.rule-badge {
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;flex-shrink:0;
+}
+.rule-head.do   .rule-badge { background:#155724;color:#fff; }
+.rule-head.dont .rule-badge { background:#721C24;color:#fff; }
+.rule-body {
+  background:var(--white);padding:22px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.rule-item {
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:var(--ink-mid);line-height:1.55;
+}
+.rule-item::before { content:'–';color:var(--ink-soft);flex-shrink:0;margin-top:1px; }
+
+
+/* ════════════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════════════ */
+footer {
+  background: var(--ink);
+  padding: 52px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-logo { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 10px 22px; }
+.footer-logo img { height: 20px; display: block; }
+footer p { font-size: 12.5px; color: rgba(255,255,255,.28); }
+
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 740px) {
+  .wrap { padding: 0 20px; }
+  .sec  { padding: 64px 0; }
+  .logo-grid, .rules-grid { grid-template-columns: 1fr; }
+  .hero-nav { padding: 20px 24px; }
+  .hero-body { padding: 40px 20px 60px; }
+  .hero-logo-card { padding: 36px 40px; }
+  footer { padding: 36px 24px; }
+  .icon-showcase { padding: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     HERO
+═════════════════════════════════════════════ -->
+<header class="hero">
+  <nav class="hero-nav">
+    <div class="logo-pill">
+      <img src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora" height="22">
+    </div>
+    <span class="nav-badge">Brand Guide · 2025</span>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-logo-card">
+      <img src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora wordmark">
+    </div>
+    <p class="hero-tagline">Bold. Energetic. Forward-moving.<br>The Vambora identity system.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Colours</span>
+      <span class="hero-tag">Typography</span>
+      <span class="hero-tag">Logo</span>
+      <span class="hero-tag">App Icon</span>
+      <span class="hero-tag">Usage Rules</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll to explore
+  </div>
+</header>
+
+
+<!-- ════════════════════════════════════════════
+     01 — LOGO
+═════════════════════════════════════════════ -->
+<section class="sec" id="logo">
+  <div class="wrap">
+    <p class="chip">01 — Logo</p>
+    <h2>The Vambora Wordmark</h2>
+    <p class="lead">A two-tone logotype — <strong>Vam</strong> in Vambora Gold, <strong>bora</strong> in charcoal — with an integrated double-chevron that communicates momentum and forward motion.</p>
+
+    <div class="logo-grid">
+      <!-- White: multiply removes the PNG's white bg -->
+      <div class="logo-panel p-white">
+        <img class="logo-img" src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora on white" style="height:40px">
+        <span class="panel-label">Primary · on white</span>
+      </div>
+
+      <!-- Cream: multiply works the same way -->
+      <div class="logo-panel p-cream">
+        <img class="logo-img" src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora on cream" style="height:40px">
+        <span class="panel-label">Secondary · on cream</span>
+      </div>
+
+      <!-- Ink: logo inside a clean white pill -->
+      <div class="logo-panel p-ink">
+        <div class="logo-pill">
+          <img src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora on dark" style="height:36px;display:block">
+        </div>
+        <span class="panel-label">Reversed · on charcoal</span>
+      </div>
+
+      <!-- Gold: multiply — white bg becomes gold, logo merges cleanly -->
+      <div class="logo-panel p-gold">
+        <img class="logo-img" src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora on gold" style="height:40px">
+        <span class="panel-label">Accent · on gold</span>
+      </div>
+    </div>
+
+    <!-- Size scale -->
+    <div style="margin-top:56px">
+      <p class="chip" style="margin-bottom:18px">Size Scale</p>
+      <div class="scale-table">
+        <div class="scale-row">
+          <img class="logo-img" src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="" style="height:56px">
+          <span class="scale-tag">Display · 56 px</span>
+        </div>
+        <div class="scale-row">
+          <img class="logo-img" src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="" style="height:38px">
+          <span class="scale-tag">Standard · 38 px</span>
+        </div>
+        <div class="scale-row">
+          <img class="logo-img" src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="" style="height:26px">
+          <span class="scale-tag">Compact · 26 px</span>
+        </div>
+        <div class="scale-row">
+          <img class="logo-img" src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="" style="height:18px">
+          <span class="scale-tag">Minimum · 18 px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     02 — APP ICON
+═════════════════════════════════════════════ -->
+<section class="sec" id="icon">
+  <div class="wrap">
+    <p class="chip">02 — App Icon</p>
+    <h2>The Vambora Badge</h2>
+    <p class="lead">The app icon distills the wordmark into a gold rounded-square badge — a bold <strong>V</strong> with <strong>bora</strong> beside it. Instant recognition at every platform size.</p>
+
+    <div class="icon-showcase">
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="app-icon i-xl"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+          <span class="icon-sz">512 px</span>
+        </div>
+        <div class="icon-item">
+          <div class="app-icon i-lg"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+          <span class="icon-sz">180 px</span>
+        </div>
+        <div class="icon-item">
+          <div class="app-icon i-md"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+          <span class="icon-sz">60 px</span>
+        </div>
+        <div class="icon-item">
+          <div class="app-icon i-sm"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+          <span class="icon-sz">44 px</span>
+        </div>
+        <div class="icon-item">
+          <div class="app-icon i-xs"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+          <span class="icon-sz">32 px</span>
+        </div>
+
+        <div class="icon-divider"></div>
+
+        <div class="icon-context-note">
+          <h3>Gold on every surface</h3>
+          <p>The gold badge reads instantly against any wallpaper — dark, light, or vibrant. Charcoal type maintains contrast in all contexts.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- On dark -->
+    <div class="icon-dark-strip">
+      <div class="icon-item">
+        <div class="app-icon i-lg"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+        <span class="icon-sz">Home screen</span>
+      </div>
+      <div class="icon-item">
+        <div class="app-icon i-md"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+        <span class="icon-sz">Spotlight</span>
+      </div>
+      <div class="icon-item">
+        <div class="app-icon i-sm"><div class="iw"><span class="v">V</span><span class="b">bora</span></div></div>
+        <span class="icon-sz">Notification</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     03 — COLOUR
+═════════════════════════════════════════════ -->
+<section class="sec" id="colours">
+  <div class="wrap">
+    <p class="chip">03 — Colour</p>
+    <h2>Brand Palette</h2>
+    <p class="lead">Gold is reserved for brand moments and calls to action. Charcoal grounds the interface. Cream provides warmth and breathing room.</p>
+
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-top" style="background:#F4B63C"><div class="swatch-dot"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Vambora Gold</div><div class="swatch-hex">#F4B63C</div><div class="swatch-use">Primary brand · CTA · Logo</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-top" style="background:#D9960E"><div class="swatch-dot"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Deep Gold</div><div class="swatch-hex">#D9960E</div><div class="swatch-use">Hover · pressed · shadows</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-top" style="background:#FDE8A8;border:1px solid #ddd"><div class="swatch-dot" style="background:rgba(0,0,0,.1)"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Pale Gold</div><div class="swatch-hex">#FDE8A8</div><div class="swatch-use">Highlights · badges · tints</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-top" style="background:#2A2E38"><div class="swatch-dot"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Charcoal Ink</div><div class="swatch-hex">#2A2E38</div><div class="swatch-use">Primary text · dark surfaces</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-top" style="background:#4A505F"><div class="swatch-dot"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Ink Mid</div><div class="swatch-hex">#4A505F</div><div class="swatch-use">Body text · secondary labels</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-top" style="background:#7A8090"><div class="swatch-dot"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Ink Soft</div><div class="swatch-hex">#7A8090</div><div class="swatch-use">Captions · placeholders</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-top" style="background:#EDEDE8;border:1px solid #d0d0c8"><div class="swatch-dot" style="background:rgba(0,0,0,.1)"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Brand Cream</div><div class="swatch-hex">#EDEDE8</div><div class="swatch-use">Page backgrounds</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-top" style="background:#FFFFFF;border:1px solid #ddd"><div class="swatch-dot" style="background:rgba(0,0,0,.08)"></div></div>
+        <div class="swatch-bot"><div class="swatch-name">Pure White</div><div class="swatch-hex">#FFFFFF</div><div class="swatch-use">Cards · input fields</div></div>
+      </div>
+    </div>
+
+    <div class="grad-bar"></div>
+    <p style="margin-top:10px;font-size:11.5px;color:var(--ink-soft)">Brand gradient — charcoal through gold to pale highlight</p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     04 — TYPOGRAPHY
+═════════════════════════════════════════════ -->
+<section class="sec" id="typography">
+  <div class="wrap">
+    <p class="chip">04 — Typography</p>
+    <h2>Type System</h2>
+    <p class="lead"><strong>Poppins 800</strong> is used exclusively for the logo and icon wordmark. <strong>Manrope</strong> handles all UI and body copy across weights 400–800.</p>
+
+    <div class="type-stack">
+      <div class="type-card">
+        <div class="sp"><div style="font-family:'Poppins';font-weight:800;font-size:50px;line-height:1;letter-spacing:-.03em;color:var(--ink)">Aa</div></div>
+        <span class="tm">Poppins 800 · Logo &amp; Icon only</span>
+      </div>
+      <div class="type-card">
+        <div class="sp"><div style="font-family:'Manrope';font-weight:800;font-size:36px;line-height:1.05;letter-spacing:-.03em;color:var(--ink)">Moving forward, together.</div></div>
+        <span class="tm">Manrope 800 · Display</span>
+      </div>
+      <div class="type-card">
+        <div class="sp"><div style="font-family:'Manrope';font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--ink)">Section heading</div></div>
+        <span class="tm">Manrope 700 · Heading</span>
+      </div>
+      <div class="type-card">
+        <div class="sp"><div style="font-family:'Manrope';font-weight:500;font-size:16px;line-height:1.7;color:var(--ink-mid)">The quick brown fox jumps over the lazy dog. Vambora makes every step feel effortless.</div></div>
+        <span class="tm">Manrope 500 · Body</span>
+      </div>
+      <div class="type-card">
+        <div class="sp"><div style="font-family:'Manrope';font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-deep)">Section label · all caps</div></div>
+        <span class="tm">Manrope 700 · Label</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     05 — MOTION
+═════════════════════════════════════════════ -->
+<section class="sec" id="motion">
+  <div class="wrap">
+    <p class="chip">05 — Motion</p>
+    <h2>Brand Animations</h2>
+    <p class="lead">Motion reinforces the forward-motion principle in the logo's double-chevron. All transitions use ease-in-out curves — never abrupt.</p>
+
+    <div class="motion-row">
+      <div class="motion-card">
+        <div class="pulse-icon">
+          <div style="display:inline-flex;align-items:baseline;font-family:'Poppins';font-weight:800;color:var(--ink)">
+            <span style="font-size:44px">V</span><span style="font-size:17px">bora</span>
+          </div>
+        </div>
+        <span class="motion-lbl">Icon · pulse glow</span>
+      </div>
+
+      <div class="motion-card">
+        <div class="logo-fade">
+          <img src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora animation">
+        </div>
+        <span class="motion-lbl">Wordmark · reveal loop</span>
+      </div>
+
+      <div class="motion-card">
+        <div class="shimmer"></div>
+        <span class="motion-lbl">Gold shimmer · brand accent</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     06 — DO & DON'T
+═════════════════════════════════════════════ -->
+<section class="sec" id="rules">
+  <div class="wrap">
+    <p class="chip">06 — Usage Rules</p>
+    <h2>Do's &amp; Don'ts</h2>
+    <p class="lead">Consistent usage protects the brand's integrity across every touchpoint.</p>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-head do"><div class="rule-badge">✓</div>Do</div>
+        <div class="rule-body">
+          <div class="rule-item">Use the wordmark on white, cream, charcoal or gold surfaces</div>
+          <div class="rule-item">Keep "Vam" in gold and "bora" in charcoal at all times</div>
+          <div class="rule-item">Use the app icon on a gold background only</div>
+          <div class="rule-item">Maintain clear space equal to the cap-height of "V" on all sides</div>
+          <div class="rule-item">Use Poppins 800 for any standalone logo type</div>
+          <div class="rule-item">Scale the wordmark proportionally at all sizes</div>
+          <div class="rule-item">Always include the double-chevron as part of the wordmark</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-head dont"><div class="rule-badge">✗</div>Don't</div>
+        <div class="rule-body">
+          <div class="rule-item">Don't recolour "Vam" to anything other than gold (#F4B63C)</div>
+          <div class="rule-item">Don't place the wordmark on busy imagery without a solid backdrop</div>
+          <div class="rule-item">Don't stretch, skew, or distort the wordmark</div>
+          <div class="rule-item">Don't use the icon badge without a gold background</div>
+          <div class="rule-item">Don't use Poppins for body text — that's Manrope's role</div>
+          <div class="rule-item">Don't add drop shadows or effects to the wordmark</div>
+          <div class="rule-item">Don't separate or recreate the double-chevron in a different style</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+═════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">
+    <img src="Solid Vambora Wordmark with Integrated Forward Arrow (1).png" alt="Vambora">
+  </div>
+  <p>Brand Guide · 2025 · Confidential &amp; Internal Use Only</p>
+</footer>
+
+</body>
+</html>

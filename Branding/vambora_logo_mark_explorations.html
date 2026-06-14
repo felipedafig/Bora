@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vambora — App Icon on Phone</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Poppins:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#F4B63C;--ink:#2A2E38;}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+       background:#EDEDE8;font-family:'Manrope',sans-serif;padding:48px 20px}
+  .phone{width:300px;height:620px;background:#0B0B0D;border-radius:46px;padding:11px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+  .screen{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;
+          background:linear-gradient(165deg,#2A2E38 0%,#191B22 60%,#0F1116 100%)}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 0;color:#fff;font-size:13px;font-weight:700}
+  .status .r{display:flex;align-items:center;gap:6px}
+  .batt{width:22px;height:11px;border:1.5px solid rgba(255,255,255,.85);border-radius:3px;position:relative}
+  .batt::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:13px;background:#fff;border-radius:1px}
+  .batt::before{content:"";position:absolute;right:-3px;top:3px;height:5px;width:2px;background:rgba(255,255,255,.85);border-radius:1px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 16px;padding:40px 22px 0}
+  .app{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .tile{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.13)}
+  .lbl{font-size:11px;color:rgba(255,255,255,.85);font-weight:500;letter-spacing:.01em}
+  .vam{background:var(--gold);display:flex;align-items:center;justify-content:center;
+       box-shadow:0 6px 16px rgba(244,182,60,.45)}
+  .vam .wmark{display:inline-flex;align-items:baseline;gap:0px;color:var(--ink);font-family:'Poppins';font-weight:800;line-height:1}
+  .vam .wmark .big-v{font-size:26px}
+  .vam .wmark .small-bora{font-size:11px;font-weight:800;letter-spacing:-.02em}
+  .dock{position:absolute;left:14px;right:14px;bottom:16px;height:78px;border-radius:26px;
+        background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
+        display:flex;align-items:center;justify-content:space-around;padding:0 16px}
+  .dock .tile{width:50px;height:50px}
+  .caption{text-align:center;color:#5A5A55}
+  .caption .big{font-family:'Manrope';font-weight:800;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+  .caption .sub{font-size:13.5px;margin-top:4px}
+  .hero{display:flex;align-items:center;gap:18px}
+  .heroIcon{width:84px;height:84px;border-radius:21px;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(244,182,60,.4)}
+  .heroIcon .wmark{display:inline-flex;align-items:baseline;gap:0px;color:var(--ink);font-family:'Poppins';font-weight:800;line-height:1}
+  .heroIcon .wmark .big-v{font-size:46px}
+  .heroIcon .wmark .small-bora{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .wm{font-family:'Manrope';font-weight:800;font-size:30px;letter-spacing:-.02em;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status">
+        <span>9:41</span>
+        <span class="r"><span style="font-size:12px">5G</span><span class="batt"></span></span>
+      </div>
+
+      <div class="grid">
+        <div class="app"><div class="tile vam"><div class="wmark"><span class="big-v">V</span><span class="small-bora">bora</span></div></div><div class="lbl">Vambora</div></div>
+        <div class="app"><div class="tile"></div><div class="lbl">&nbsp;</div></div>
+        <div class="app"><div class="tile"></div><div class="lbl">&nbsp;</div></div>
+        <div class="app"><div class="tile"></div><div class="lbl">&nbsp;</div></div>
+        <div class="app"><div class="tile"></div><div class="lbl">&nbsp;</div></div>
+        <div class="app"><div class="tile"></div><div class="lbl">&nbsp;</div></div>
+        <div class="app"><div class="tile"></div><div class="lbl">&nbsp;</div></div>
+        <div class="app"><div class="tile"></div><div class="lbl">&nbsp;</div></div>
+      </div>
+
+      <div class="dock">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile vam" style="border-radius:14px"><div class="wmark"><span class="big-v">V</span><span class="small-bora">bora</span></div></div>
+        <div class="tile"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="heroIcon"><div class="wmark"><span class="big-v">V</span><span class="small-bora">bora</span></div></div>
+    <span class="wm"><span style="color:var(--gold)">Vam</span><span style="color:var(--ink)">bora</span></span>
+  </div>
+
+  <div class="caption">
+    <div class="big">The Vambora app icon</div>
+    <div class="sub">V badge · charcoal on gold &middot; how it appears on a phone home screen</div>
+  </div>
+
+</body>
+</html>

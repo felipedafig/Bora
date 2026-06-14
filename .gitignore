@@ -1,0 +1,46 @@
+# Secrets & local env (NEVER commit — guardrail §0.3 #6)
+env.json
+**/env.json
+*.keystore
+*.jks
+key.properties
+**/google-services.json
+**/GoogleService-Info.plist
+*.p8
+*.p12
+*.mobileprovision
+
+# Flutter / Dart (populated once `flutter create` runs in Phase 0)
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.pub-cache/
+.pub/
+**/doc/api/
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+
+# iOS / macOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/Flutter/flutter_export_environment.sh
+.DS_Store
+
+# Supabase local
+**/supabase/.branches/
+**/supabase/.temp/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
